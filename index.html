@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Talha ❤ Hunaina</title>
+<meta name="claude:search" content="A romantic love letter website from Talha Latif to Hunaina. Tap a QR heart, then move through 12 pink pages with letters, floating hearts, stars and celebrations.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#4a1630;--rose:#d92d5c;--paper:#fff8e8;--a:#fff0f5;--b:#f7b8cf}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--a),var(--b));overflow:hidden;text-align:center}
+#bg{position:fixed;inset:0;width:100%;height:100%;opacity:.3;pointer-events:none}
+.float{position:fixed;bottom:-40px;pointer-events:none;animation:up linear forwards;z-index:3}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg);opacity:.2}}
+#app{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;max-width:460px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(8px + env(safe-area-inset-bottom))}
+#dots{display:flex;gap:6px;justify-content:center;min-height:8px}
+#dots i{width:8px;height:8px;border-radius:8px;background:#d92d5c44}
+#dots i.on{width:26px;background:var(--rose)}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;padding:10px 0}
+#page{margin:auto;width:100%}
+h1{font:700 2.2rem/1.2 'Dancing Script',cursive;margin-bottom:14px}
+.letter{background:var(--paper);border-radius:14px;padding:22px 16px;font:700 1.45rem/1.6 'Dancing Script',cursive;box-shadow:0 10px 30px #a0204033}
+.big{font-size:4.5rem;margin:8px;display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+button{font:800 1rem Nunito,sans-serif;border:2px solid #fff;border-radius:40px;padding:11px 20px;background:var(--rose);color:#fff;cursor:pointer;margin:5px}
+button.alt{background:#fff;color:var(--rose)}
+button:focus-visible{outline:3px solid var(--ink)}
+nav{display:flex;justify-content:space-between}
+footer{font-size:.8rem;font-weight:800;padding-top:4px}
+#heart{position:relative;width:min(290px,80vw);margin:auto;cursor:pointer;background:none;border:0;padding:0}
+#heart svg{width:100%;display:block}
+#qr{position:absolute;left:31%;top:23%;width:38%;aspect-ratio:1;background:#fff;padding:5px;font-size:3rem}
+#qr img{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:reduce){.float,.big{animation:none;display:none}.big{display:inline-block}}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+header{font:700 2.1rem 'Dancing Script',cursive;color:var(--rose);padding:4px;perspective:400px}
+header span{display:inline-block;animation:spin 4s ease-in-out infinite;text-shadow:1px 1px #fff,3px 3px #f08aaa,5px 5px 8px #80103055}
+@keyframes spin{50%{transform:rotateY(35deg) scale(1.1)}}
+main{perspective:900px}
+.in0{animation:flip .8s}.in1{animation:zoom .7s}.in2{animation:slide .7s}.in3{animation:swing .9s}
+@keyframes flip{from{transform:rotateY(90deg);opacity:0}}
+@keyframes zoom{from{transform:translateZ(-600px);opacity:0}}
+@keyframes slide{from{transform:translateX(110%) rotate(8deg);opacity:0}}
+@keyframes swing{from{transform:rotateX(-90deg);opacity:0}}
+.s1 .letter{border:3px dashed var(--rose);transform:rotate(-2deg)}
+.s2 .letter{border-radius:50px 8px;background:#fff;border:4px double var(--rose)}
+.s3 .letter{background:#ffffffaa;backdrop-filter:blur(6px);border:2px solid #fff;border-radius:30px}
+.crazy{font:800 1.3rem Nunito,sans-serif;color:var(--rose);animation:beat .8s infinite}
+@media(prefers-reduced-motion:reduce){header span,.crazy,#page{animation:none}}
+</style>
+</head>
+<body>
+<svg id="bg" viewBox="0 0 200 180" aria-hidden="true">
+<path fill="#d92d5c" d="M100 175C40 130 3 95 3 55C3 25 25 5 52 5C75 5 92 18 100 35C108 18 125 5 148 5C175 5 197 25 197 55C197 95 160 130 100 175Z"/>
+<g fill="#fff" text-anchor="middle" font-family="cursive" font-weight="700" font-size="28"><text x="100" y="58">Talha</text><text x="100" y="90">❤ love ❤</text><text x="100" y="122">Hunaina</text></g>
+</svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="app">
+<header><span>T ♡ H</span></header>
+<div id="dots"></div>
+<main><div id="page"></div></main>
+<nav><button class="alt" id="back">⬅ Back</button><button class="alt" id="home">🏠 Restart</button><button id="next">Next ➡</button></nav>
+<footer>✨ Editz by Talha Latif ✨</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const L=t=>`<div class="letter">${t}</div>`,B=e=>`<div class="big">${e}</div>`;
+const pages=[
+`<h1>For Hunaina 💌</h1><button id="heart" aria-label="Tap to open"><svg viewBox="0 0 200 180"><path fill="#d92d5c" d="M100 175C40 130 3 95 3 55C3 25 25 5 52 5C75 5 92 18 100 35C108 18 125 5 148 5C175 5 197 25 197 55C197 95 160 130 100 175Z"/></svg><div id="qr">💖</div></button><p>Tap to open</p>`,
+`<h1>Hunaina, I have something to tell you 🥺</h1>${B('💘')}<br><button data-go>Listen to my heart 💓</button>`,
+`<h1>My letter to you</h1>${L('My dearest Hunaina,<br>I love you. 😘 You turn ordinary days into celebrations, and my heart smiles every time I think of you. ❤')}`,
+`<h1>When I think of you</h1>${B('🌸')}${L('Your name is my favourite word. Hunaina, you are the calm in my noise and the star in my sky. ⭐')}<button id="meter">How crazy am I for you? 🤪</button><p class="crazy" id="level"></p>`,
+`<h1>Why I love you 💕</h1>${L('<span id="why">Tap the button for a reason 👇</span>')}<button id="more">Tell me a reason 💝</button>`,
+`<h1>My promises 🤝</h1>${L('I will respect you 🌷<br>I will listen to you 👂<br>I will stand by you 🛡<br>I will keep making you smile 😊')}`,
+`<h1>If I ever upset you</h1>${B('🙇')}${L('I am sorry, my love. Your smile matters more to me than winning any argument. 🥺')}`,
+`<h1>A virtual hug 🤗</h1>${B('🧸')}<br><button id="hug">Send me a hug back</button><p id="msg"></p>`,
+`<h1>Flowers for you</h1>${B('💐')}${L('These flowers never fade, just like my love for you. 🌹')}`,
+`<h1>My dream ✨</h1>${L('More laughs, more memories, more chai together ☕, and you beside me through all of it. 🌙')}`,
+`<h1>Hunaina, do you love me? 🙈</h1>${B('💍')}<br><button id="yes">Yes ❤</button><button id="no" class="alt">No 🙄</button>`,
+`<h1>Talha ❤ Hunaina</h1>${B('🥳')}${L('Forever yours,<br>Talha Latif 😘<br>I love you, Hunaina!')}<button id="party">Celebrate 🎉</button>`
+];
+const reasons=['Your smile 😊','Your kind heart 💖','The way you talk 🗣','Your cute anger 😤','You make me better 🌟','You are simply you, Hunaina 😘'];
+const $=id=>document.getElementById(id);
+let n=0,r=0,tries=0;
+function fx(e){const s=document.createElement('span');s.className='float';s.textContent=e||['❤','💕','⭐','✨','🥳','🎉','🎊','🌸','💖','🎈'][Math.random()*10|0];s.style.left=Math.random()*94+'vw';s.style.fontSize=14+Math.random()*18+'px';s.style.animationDuration=5+Math.random()*5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),10000)}
+const burst=()=>{for(let i=0;i<40;i++)setTimeout(fx,i*50)};
+function show(i){
+n=Math.max(0,Math.min(i,pages.length-1));
+const p=$('page');p.innerHTML=pages[n];
+p.className='';void p.offsetWidth;p.className=`in${n%4} s${n%4}`;
+const c=[['#fff0f5','#f7b8cf'],['#ffe3ec','#d9b8ff'],['#fff4e0','#ffb3a7'],['#f3e8ff','#ffc2dd']][n%4];
+document.body.style.background=`linear-gradient(${150+n*20}deg,${c[0]},${c[1]})`;
+if($('meter'))$('meter').onclick=()=>{let v=0;const t=setInterval(()=>{v+=100;$('level').textContent=v<1000?v+'% 💓':'∞% Talha is crazy for Hunaina! 🤪❤';if(v>=1000){clearInterval(t);burst()}},150)};
+$('dots').innerHTML=pages.map((_,k)=>`<i class="${k==n?'on':''}"></i>`).join('');
+$('back').style.visibility=n?'visible':'hidden';
+$('next').style.visibility=n<pages.length-1?'visible':'hidden';
+if(n==0){
+$('heart').onclick=()=>{burst();show(1)};
+try{const q=qrcode(0,'M');q.addData('Talha Latif loves Hunaina <3');q.make();$('qr').innerHTML=q.createImgTag(6,0)}catch(e){}
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(n+1));
+if($('more'))$('more').onclick=()=>{$('why').textContent=reasons[r++%reasons.length];fx('💗')};
+if($('hug'))$('hug').onclick=()=>{$('msg').textContent='Hug received! 🤗💞';burst()};
+if($('yes')){
+$('yes').onclick=()=>{show(n+1);burst()};
+tries=0;
+$('no').onclick=e=>{const t=['Are you sure? 🥺','Think again 🙈','Please? 💔'];if(tries<3){e.target.textContent=t[tries];e.target.style.transform=`translate(${tries%2?60:-60}px,${50+tries*10}px)`;tries++}else{e.target.textContent='Okay, take your time 🌷';e.target.style.transform=''}};
+}
+if($('party'))$('party').onclick=burst;
+}
+$('next').onclick=()=>show(n+1);
+$('back').onclick=()=>show(n-1);
+$('home').onclick=()=>show(0);
+setInterval(fx,500);
+const cv=$('sky'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H;const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();onresize=size;
+const S=Array.from({length:70},(_,i)=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random(),t:i%9?(i%2?'❤':'💖'):'T♡H'}));
+function draw(){g.clearRect(0,0,W,H);
+S.sort((a,b)=>b.z-a.z).forEach(s=>{s.z-=.002;s.y-=.0008;if(s.z<.02){s.z=1;s.x=Math.random()*2-1;s.y=Math.random()*2-1}
+const k=.35/(s.z+.2);g.globalAlpha=Math.min(.55,1-s.z);g.fillStyle='#d92d5c';g.font=`bold ${10+k*24}px cursive`;g.fillText(s.t,W/2+s.x*W*k,H/2+s.y*H*k)});
+if(!still)requestAnimationFrame(draw)}
+draw();
+show(0);
+</script>
+</body>
+</html>
